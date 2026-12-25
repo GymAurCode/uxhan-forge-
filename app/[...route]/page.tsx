@@ -6,6 +6,7 @@ import { Heading, Releases, Status } from '../../components/content';
 import { ProductPage } from '../../components/product-page';
 import { AboutContent, AppsContent, ContactGuidance, SupportGuidance, UpdateGuidance } from '../../components/studio-pages';
 import { ContactForm } from '../../components/contact-form';
+import DeletionAccountPage from '../apps/[id]/delete-account/page';
 import { legalPages, type LegalPage } from '../../data/legal';
 import { LegalContent, LegalLinks } from '../../components/legal';
 import { apps, contact, support } from '../../data/site';
@@ -25,9 +26,11 @@ const regularPages: Record<string, [string, string]> = {
   updates: ['Release Updates', 'Public release notes and version history for Taqwa Habit, UXBLOX and RailBop.'],
   contact: ['Contact Uxhan Forge', 'Get in touch with Uxhan Forge for studio inquiries or product support.'],
   support: ['Support', 'Help with Taqwa Habit, UXBLOX and RailBop. Contact product support with your device, app version and a description of what happened.'],
-  'privacy-policy': ['Privacy Policy', 'Privacy information for Uxhan Forge apps and this website. Contact product support with privacy questions.'],
+  'privacy-policy': ['Privacy Policy', 'Taqwa Habit Privacy Policy covering accounts, Google Sign-In, worship data, Google AdMob, security, retention, deletion and contact details.'],
   terms: ['Terms', 'Terms and conditions for Uxhan Forge apps. Contact product support for questions.'],
-  'delete-account': ['Delete Account', 'Request account or data deletion for Uxhan Forge apps. Contact product support to begin.'],
+  // Account deletion has its own page; these keys are only URL aliases that
+  // render the same content here (see the page-level early return below).
+  'delete-account': ['Delete Account', 'Delete your Taqwa Habit account and data. Delete it inside the app, or submit a public request for support review. See exactly what is deleted and what is retained.'],
 };
 
 type PageProps = { params: Promise<{ route: string[] }> };
@@ -85,6 +88,11 @@ function pageBreadcrumbs({ key, product, legalPage }: { key: string; product?: {
 
 export default async function Page({ params, searchParams }: PageProps & { searchParams: Promise<{ app?: string | string[] }> }) {
   const { key, title, description, product, legalPage } = await getPage(params);
+
+  // Any legacy deletion URL renders the dedicated deletion page's content, so an
+  // old link keeps working without a redirect hop.
+  if (key === 'delete-account' || legalPage === 'delete-account') return <DeletionAccountPage />;
+
   const path = key === '' ? '/' : '/' + key;
   const pageUrl = `https://uxhanforge.vercel.app${path}`;
   const breadcrumbs = pageBreadcrumbs({ key, product, legalPage });

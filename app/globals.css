@@ -429,3 +429,114 @@ body { isolation: isolate; }
 @media (max-width: 760px) {
   .founder-grid { grid-template-columns: 1fr; }
 }
+
+/* ── Account deletion (/apps/[id]/delete-account) ─────────────────────────── */
+.deletion-page { padding-block: 6px 40px; }
+.deletion-page .intro h1 { overflow-wrap: anywhere; }
+.deletion-layout { display: grid; grid-template-columns: minmax(0, 232px) minmax(0, 1fr); gap: clamp(18px, 2.6vw, 34px); align-items: start; }
+.deletion-index { position: sticky; top: 108px; display: grid; gap: 10px; padding: 16px; border-radius: 24px; align-self: start; }
+.deletion-index-label { font: 800 .7rem/1 Geist, sans-serif; letter-spacing: .13em; text-transform: uppercase; color: var(--violet); }
+.deletion-index ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.deletion-index a { display: block; padding: 7px 9px; border-radius: 12px; color: var(--muted); font-size: .89rem; font-weight: 600; text-decoration: none; transition: background .18s, color .18s; }
+.deletion-index a:hover { color: var(--ink); background: var(--line); }
+.deletion-index a[aria-current="true"] { color: var(--ink); background: var(--line); box-shadow: inset 3px 0 0 var(--violet); }
+.deletion-body { display: grid; gap: clamp(14px, 2vw, 22px); min-width: 0; }
+.deletion-section { padding: clamp(18px, 2.7vw, 32px); border-radius: clamp(22px, 3vw, 30px); min-width: 0; }
+.deletion-section:target, .deletion-page :target { scroll-margin-top: 108px; }
+.deletion-kicker { font: 800 .7rem/1 Geist, sans-serif; letter-spacing: .13em; text-transform: uppercase; color: var(--violet); margin: 0 0 10px; }
+.deletion-section h2 { max-width: 30ch; }
+.deletion-section > p { max-width: 68ch; line-height: 1.72; }
+.deletion-section a:not(.button):not(.deletion-path) { color: var(--violet); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.deletion-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.deletion-path { display: grid; align-content: start; gap: 5px; padding: 18px; border-radius: 20px; border: 1px solid var(--line); background: var(--input); color: var(--ink); text-decoration: none; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.deletion-path:hover, .deletion-path:focus-visible { transform: translateY(-2px); border-color: color-mix(in srgb, var(--violet) 45%, transparent); box-shadow: 0 12px 30px var(--shadow); }
+.deletion-path-icon { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 5px; border-radius: 50%; border: 1px solid var(--rim); color: var(--violet); background: var(--glass); }
+.deletion-path strong { font-family: Geist, sans-serif; font-size: 1.06rem; letter-spacing: -.03em; }
+.deletion-path > span:not(.deletion-path-icon):not(.text-link) { color: var(--muted); font-size: .93rem; line-height: 1.6; }
+.deletion-path .text-link { margin-top: 5px; font-size: .88rem; }
+.deletion-note { display: flex; align-items: flex-start; gap: 8px; margin-top: 18px; padding: 11px 13px; border-radius: 14px; border: 1px solid var(--line); color: var(--muted); font-size: .9rem; line-height: 1.6; }
+.deletion-note svg { flex: none; margin-top: 1px; color: var(--violet); }
+.deletion-steps { display: grid; gap: 11px; margin: 20px 0 0; padding: 0; list-style: none; counter-reset: deletion-steps; max-width: 70ch; }
+.deletion-steps li { counter-increment: deletion-steps; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 0 0; border-top: 1px solid var(--line); color: var(--muted); line-height: 1.65; }
+.deletion-steps li::before { content: counter(deletion-steps); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: var(--glass); color: var(--violet); font: 700 .8rem/1 Geist, sans-serif; }
+.deletion-steps strong { color: var(--ink); }
+.deletion-steps em { font-style: normal; color: var(--ink); font-weight: 600; }
+.deletion-actions { margin-top: 18px; }
+.deletion-facts { display: grid; gap: 9px; margin: 20px 0 0; padding: 0; list-style: none; }
+.deletion-facts li { display: grid; gap: 3px; padding: 12px 14px; border-radius: 15px; border: 1px solid var(--line); background: var(--input); min-width: 0; }
+.deletion-facts strong { font-family: Geist, sans-serif; font-size: .98rem; letter-spacing: -.02em; color: var(--ink); }
+.deletion-facts span { color: var(--muted); font-size: .92rem; line-height: 1.62; }
+.deletion-facts[data-tone="retained"] li { border-block-start: 2px solid color-mix(in srgb, var(--violet) 35%, transparent); }
+.deletion-facts[data-tone="device"] li { grid-template-columns: 8px minmax(0, 1fr); align-items: center; }
+.deletion-facts[data-tone="device"] li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--violet); }
+.deletion-timeline { display: grid; gap: 2px; margin: 18px 0 0; }
+.deletion-timeline > div { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; flex-wrap: wrap; padding: 11px 2px; border-top: 1px solid var(--line); }
+.deletion-timeline dt { color: var(--muted); font-size: .92rem; }
+.deletion-timeline dd { margin: 0; font-weight: 700; text-align: end; }
+
+/* — the request form — */
+.deletion-request .deletion-form { margin-top: 20px; }
+.deletion-form { display: grid; gap: 12px; padding: clamp(18px, 2.5vw, 28px); border-radius: 22px; min-width: 0; }
+.deletion-form > h2 { font-size: clamp(1.28rem, 2vw, 1.68rem); }
+.deletion-form > p { margin: 0; max-width: 64ch; }
+.deletion-form > label { font-weight: 700; }
+.deletion-form > label:not(.deletion-check) { margin-top: 2px; }
+.deletion-form input[type="email"], .deletion-form input[type="text"] { display: block; width: 100%; margin-top: 4px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--input); color: var(--ink); font: inherit; }
+.deletion-form input[type="email"]:focus-visible, .deletion-form input[type="text"]:focus-visible { border-color: var(--violet); outline-offset: 2px; }
+.deletion-form input[aria-invalid="true"] { border-color: #e0465f; box-shadow: inset 0 0 0 1px #e0465f66; }
+.deletion-check { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 11px; align-items: start; font-weight: 400; color: var(--muted); font-size: .93rem; line-height: 1.55; cursor: pointer; padding: 3px 0; }
+.deletion-check input { appearance: none; width: 22px; height: 22px; margin: 0; border: 1px solid var(--line); border-radius: 7px; background: var(--input); cursor: pointer; display: grid; place-items: center; }
+.deletion-check input:checked { border-color: var(--violet); background: var(--violet); }
+.deletion-check input:checked::after { content: ""; width: 10px; height: 6px; border-inline-start: 2px solid var(--base); border-bottom: 2px solid var(--base); transform: rotate(-45deg) translate(1px, -1px); }
+.deletion-form .button { justify-self: start; margin-top: 4px; min-width: 0; }
+.deletion-form .button:disabled { cursor: progress; opacity: .82; }
+.deletion-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.deletion-form-feedback { display: grid; gap: 8px; margin-top: 2px; }
+.deletion-form-muted { display: flex; align-items: flex-start; gap: 7px; margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.6; flex-wrap: wrap; }
+.deletion-form-muted svg { flex: none; margin-top: 2px; }
+.deletion-form-muted button.text-link { font-size: .86rem; justify-self: start; background: none; border: 0; padding: 0; cursor: pointer; }
+.deletion-alert { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 11px 13px; border-radius: 13px; font-size: .9rem; line-height: 1.55; border: 1px solid #e0465f55; background: color-mix(in srgb, #e0465f 10%, transparent); color: var(--ink); }
+.deletion-alert svg { flex: none; margin-top: 2px; color: #e0465f; }
+.deletion-form-done { justify-items: start; }
+.deletion-form-done > h2 { max-width: 24ch; }
+.deletion-form-done .deletion-actions { margin-top: 6px; }
+.deletion-form-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--rim); background: var(--glass); color: var(--violet); margin: 0 0 4px; }
+.deletion-form-icon[data-tone="success"] { color: #2f9e6e; border-color: color-mix(in srgb, #2f9e6e 45%, transparent); }
+.deletion-form-icon[data-tone="error"] { color: #e0465f; border-color: color-mix(in srgb, #e0465f 45%, transparent); }
+.deletion-form-icon[data-tone="warning"] { color: #c98a24; border-color: color-mix(in srgb, #c98a24 45%, transparent); }
+.spin { animation: deletion-spin 1s linear infinite; }
+@keyframes deletion-spin { to { transform: rotate(360deg); } }
+
+/* — confirmation — */
+.deletion-page-confirm .intro { max-width: 60ch; }
+.deletion-confirm-wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(14px, 2vw, 22px); align-items: start; }
+.deletion-confirm { display: grid; gap: 13px; padding: clamp(20px, 3vw, 34px); border-radius: clamp(22px, 3vw, 30px); }
+.deletion-confirm > h2 { font-size: clamp(1.5rem, 2.6vw, 2.15rem); max-width: 22ch; }
+.deletion-confirm > p { line-height: 1.7; max-width: 62ch; }
+.deletion-confirm-list { display: grid; gap: 7px; margin: 0; padding-inline-start: 0; list-style: none; }
+.deletion-confirm-list li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 10px 13px; border-radius: 13px; border: 1px solid var(--line); background: var(--input); color: var(--muted); font-size: .92rem; line-height: 1.6; }
+.deletion-confirm-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+.deletion-confirm-actions .button.primary { background: #c93750; }
+.deletion-confirm-actions .button.primary:hover { filter: brightness(1.06); }
+.deletion-aside { display: grid; gap: 2px; padding: clamp(18px, 2.4vw, 26px); border-radius: 24px; }
+.deletion-aside h2 { font-size: 1.2rem; margin-bottom: 6px; }
+.deletion-aside p { font-size: .9rem; line-height: 1.66; }
+.deletion-aside a { color: var(--violet); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 980px) {
+  .deletion-layout, .deletion-confirm-wrap { grid-template-columns: 1fr; }
+  .deletion-index { position: static; display: flex; align-items: center; gap: 12px; overflow-x: auto; padding: 10px 14px; border-radius: 18px; scrollbar-width: none; }
+  .deletion-index::-webkit-scrollbar { display: none; }
+  .deletion-index ol { display: flex; flex: none; gap: 4px; }
+  .deletion-index a { padding: 6px 10px; white-space: nowrap; }
+}
+@media (max-width: 640px) {
+  .deletion-paths { grid-template-columns: 1fr; }
+  .deletion-timeline dd { text-align: start; }
+  .deletion-form .button, .actions.deletion-actions .button { width: 100%; }
+  .deletion-confirm-actions .button { width: 100%; }
+  .deletion-index-label { display: none; }
+}/* Secondary button used by the account-deletion pages (pairs with .primary). */
+.button.glass { border: 1px solid var(--rim); background: var(--input); color: var(--ink); box-shadow: inset 0 1px 1px var(--rim), 0 6px 16px var(--shadow); }
+.button.glass:hover { filter: brightness(1.02); border-color: color-mix(in srgb, var(--violet) 40%, var(--rim)); }
+@media (prefers-reduced-transparency: reduce) { .button.glass { background: var(--input); } }

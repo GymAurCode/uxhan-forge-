@@ -21,6 +21,9 @@
       }
     ],
     "allowJs": true,
+    "baseUrl": ".",
+    "paths": { "@shared": ["./app/shared.ts"],
+      "@server": ["./app/lib/server.ts"] },
     "incremental": true
   },
   "include": [
