@@ -91,7 +91,7 @@ export default function Page() {
             </a>
           </div>
           <p className="deletion-note">
-            <ShieldCheck size={16} aria-hidden="true" /> We only delete an account for the person who can prove they own it — by being signed in inside the app, by their password or Google session, or by confirming ownership of the account email with support. Entering an email address on its own never deletes anything.
+            <ShieldCheck size={16} aria-hidden="true" /> We only delete an account for the person who can prove they own it — by being signed in inside the app, or by confirming ownership of the account email with support. Entering an email address on its own never deletes anything.
           </p>
         </section>
 
@@ -101,7 +101,7 @@ export default function Page() {
           <ol className="deletion-steps">
             <li><strong>Open Taqwa Habit</strong> and sign in to the account you want to delete.</li>
             <li><strong>Go to Settings</strong>, then open <em>Account settings</em>. The same option is listed under <em>Danger Zone</em>.</li>
-            <li><strong>Choose Delete account</strong>, read what will be removed, and confirm with your password (or your Google session if you sign in with Google).</li>
+            <li><strong>Choose Delete account</strong>, read what will be removed, tick the confirmation box and choose <em>Delete permanently</em>.</li>
             <li><strong>Confirm permanently.</strong> The app signs you out and removes its copies of your data from the phone.</li>
           </ol>
           <p>The in-app route is immediate and also clears the copy stored on your device. If the app is not installed on this device, use the email option below.</p>

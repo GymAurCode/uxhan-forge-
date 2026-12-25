@@ -136,7 +136,7 @@ export const legalFacts: Record<string, {
       { title: 'Advertising and service providers', paragraphs: ['The Android app integrates Google Mobile Ads (AdMob) with Google UMP consent handling. The public Google Play listing identifies the app as containing ads. Advertising data handling depends on the delivered SDK configuration and your consent choices. The backend uses PostgreSQL through Prisma, and the app calls Aladhan for prayer times.'] },
     ],
     deletion: ['Deleting your account removes the account record and every row that belongs to it from the Taqwa Habit database, in one transaction. It is the same operation the app’s Delete account button performs.'],
-    steps: ['Open Taqwa Habit and sign in.', 'Go to Settings, then Account settings (also listed under Danger Zone).', 'Choose Delete account, read what will be removed, and confirm permanently.'],
+    steps: ['Open Taqwa Habit and sign in to the account you want to delete.', 'Go to Settings, then Account settings (also listed under Danger Zone).', 'Choose Delete account, read what will be removed, tick the confirmation box and choose Delete permanently.'],
     providers: ['Google Sign-In', 'Google Mobile Ads (AdMob)', 'Aladhan prayer-time API', 'App backend and PostgreSQL (Railway)', 'Vercel website hosting'],
     deletionFacts: {
       removed: [
